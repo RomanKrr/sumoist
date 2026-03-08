@@ -1,0 +1,23 @@
+{
+  "name": "sumoist-db",
+  "version": "1.0.0",
+  "main": "index.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RomanKrr/sumoist.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/RomanKrr/sumoist/issues"
+  },
+  "homepage": "https://github.com/RomanKrr/sumoist#readme",
+  "description": ""
+}
