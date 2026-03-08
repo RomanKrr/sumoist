@@ -11,15 +11,19 @@ const app = express();
 const _dirname = path.resolve();
 
 app.use(clerkMiddleware())
-app.get("/api/health", (req, res)=> {
-    res.status(200).json({ messange: "Success"})
+app.get("/api/health", (req, res) => {
+    res.status(200).json({ messange: "Success" })
 })
 
-if(ENV.NODE_ENV == "production") {
+if (ENV.NODE_ENV == "production") {
     app.use
 }
 
-app.listen(ENV.PORT, () => {
-    console.log("Server is running")
-    connectDB();
-}); 
+const startServer = async () => {
+    await connectDB();
+    app.listen(ENV.PORT, () => {
+        console.log("Server is running")
+    });
+    ;
+}
+startServer();
