@@ -16,10 +16,10 @@ const userShema = new mongoose.Schema({
         default: "",
     },
     clerkId: {
-        type: Number,
+        type: String,
         unique: true,
         required: true,
-    },
+    }
 },
     { timestamps: true }
 );

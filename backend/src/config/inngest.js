@@ -13,10 +13,11 @@ const syncUser = inngest.createFunction(
 
         const newUser = {
             clerkId: id,
+            email: email_addresses[0].email_address,
             name: `${first_name || ""} ${last_name || ""}` || "User",
             imageUrl: image_url,
         };
-
+        console.log("Creating user:", newUser);
         await User.create(newUser);
     }
 );
@@ -29,7 +30,7 @@ const deleteUserFromDB = inngest.createFunction(
         await connectDB();
 
         const { id } = event.data;
-        await User.deleteOne({ clerk: id })
+        await User.deleteOne({ clerkId: id })
     }
 )
 
