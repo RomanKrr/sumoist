@@ -8,14 +8,17 @@ import { functions, inngest } from "./config/inngest.js"
 import { ENV } from './config/env.js';
 import { connectDB } from './config/db.js';
 
+import userRoutes from "./routes/user.route.js"
+
 const app = express();
 
 const _dirname = path.resolve();
 
 app.use(express.json());
-app.use(clerkMiddleware())
+app.use(clerkMiddleware())   // adds auth object under the req => req.auth(middleware file)
 
-app.use("/api/inngest", serve({ client: inngest, functions}))
+app.use("/api/inngest", serve({ client: inngest, functions}));
+app.use("/api/user", userRoutes) 
 app.get("/api/health", (req, res) => {
     res.status(200).json({ messange: "Success" })
 })
