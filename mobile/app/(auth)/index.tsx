@@ -21,7 +21,7 @@ const AuthScreen = () => {
                     style={{ width: 400, height: 50, marginLeft: 20 }}
                     contentFit="cover"
                 />
-                <Text className='text-xl'>Control. Balance. Strength.</Text>
+                <Text className='text-xl italic'>Control. Balance. Strength.</Text>
             </View>
             <View className='gap-2 w-full mt-10'>
                 <TouchableOpacity

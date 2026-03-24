@@ -14,5 +14,5 @@
     ".expo/types/**/*.ts",
     "expo-env.d.ts",
     "nativewind-env.d.ts"
-  ]
+, "app/(tabs)/profile.jsx", "app/(tabs)/home.jsx", "lib/api.jsx"  ]
 }

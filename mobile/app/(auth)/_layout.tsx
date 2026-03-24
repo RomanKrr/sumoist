@@ -10,9 +10,9 @@ export default function AuthRoutesLayout() {
     return null
   }
 
-//   if (isSignedIn) {
-//     return <Redirect href={'/'} />
-//   }
+  if (isSignedIn) {
+    return <Redirect href={"/(tabs)/home"} />
+  }
 
   return <Stack screenOptions={{headerShown: false}} />
 }

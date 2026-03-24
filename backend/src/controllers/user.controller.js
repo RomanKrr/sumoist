@@ -17,7 +17,8 @@ export async function createDish(req, res) {
         }
 
         const dish = await Dish.create({
-            userId: req.user._id, //attached (add) user to the rew
+            userId: "000000000000000000000001",
+            // userId: req.user._id, //attached (add) user to the rew
             name,
             grams,
             calories,
