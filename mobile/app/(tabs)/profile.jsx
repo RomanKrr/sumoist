@@ -39,6 +39,9 @@ const Profile = () => {
   const { signOut } = useAuth();
   const { user } = useUser();
 
+  console.log("User data:", user); 
+  console.log(signOut)
+
   return (
     <ScrollView>
       <View className="flex-1 relative items-center pb-5">
@@ -67,7 +70,7 @@ const Profile = () => {
           </Text>
 
           <Text className="text-center text-gray-500">
-            {user.email || "test@gmail.com"}
+            {user.emailAddress || "test@gmail.com"}
           </Text>
 
           <View className="mt-6">
@@ -79,7 +82,7 @@ const Profile = () => {
         </View>
         <View className="w-full px-6 mt-4">
           <GoalTab />
-          <RankProgress />
+          {/* <RankProgress /> */}
           <SettingsMenu signOut={signOut} />
         </View>
       </View>

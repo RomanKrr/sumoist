@@ -10,6 +10,7 @@ const CreateMeal = () => {
     const [protein, setProtein] = useState('')
     const [fat, setFat] = useState('')
     const [carbs, setCarbs] = useState('')
+    const [notes, setNotes] = useState('')
 
     const { mutate, isPending } = useCreateMeal()
 
@@ -27,6 +28,7 @@ const CreateMeal = () => {
                 protein: Number(protein),
                 fat: Number(fat),
                 carbs: Number(carbs),
+                notes
             },
             {
                 onSuccess: () => {
@@ -38,6 +40,7 @@ const CreateMeal = () => {
                     setProtein('')
                     setFat('')
                     setCarbs('')
+                    setNotes('')
                 },
                 onError: (error) => {
                     console.log(error)
@@ -48,7 +51,8 @@ const CreateMeal = () => {
     }
 
     return (
-        <ScrollView className="flex-1">
+        <ScrollView className="flex-1"
+            keyboardDismissMode='on-drag'>
             <Header />
             <View className="px-6 py-4">
                 <Text className="text-2xl font-bold mb-4 text-primary">
@@ -81,7 +85,16 @@ const CreateMeal = () => {
                     className="border border-gray-300 rounded-xl px-4 py-3 mb-4"
                 />
 
-                <View className="flex-row justify-between space-x-2 mb-4">
+                <Text className="text-lg font-semibold mb-1">Notes</Text>
+                <TextInput
+                    placeholder="Enter notes"
+                    multiline={true}
+                    value={notes}
+                    onChangeText={setNotes}
+                    className="border border-gray-300 rounded-xl px-4 py-3 mb-4"
+                />
+
+                <View className="flex-row justify-between space-x-2 mb-4 gap-2">
                     <View className="flex-1">
                         <Text className="text-lg font-semibold mb-1">Protein</Text>
                         <TextInput

@@ -1,26 +1,3 @@
-// import { View, Text } from 'react-native'
-// import React from 'react'
-// import SafeScreen from '@/components/SafeScreen'
-// import { Image } from 'expo-image'
-// const Home = () => {
-//   return (
-//     <View className="flex-1 items-center justify-center p-4">
-//       <Text>Discipline</Text>
-//       <Text>Pursue the path of inner strength.</Text>
-//       <Image
-//         source={require("../../assets/images/arena.png")}
-//         style={{ width: "150%", height: "100%" }}
-//         contentFit='contain'
-//       />
-//       <Text>1340 {"\n"}kcal</Text>
-
-//     </View>
-//   )
-// }
-
-// export default Home
-
-
 import { View, Text, useWindowDimensions, TouchableOpacity } from 'react-native'
 import { Image } from 'expo-image'
 import React from 'react'
@@ -44,22 +21,23 @@ const Home = () => {
       </View>
       <Text className="italic text-[20px] mt-2">Pursue the path of inner strength.</Text>
 
-      <View className='relative w-full items-center justify-center'>
+      <View className="relative w-full mb-10 items-center justify-center mt-6">
         <Image
           source={require("../../assets/images/arena.png")}
           style={{
-            width: width * 1.5,
-            height: undefined,
-            aspectRatio: 1.5
+            width: width * 1,
+            height: width * 1.1 * (1 / 1.5),
           }}
           contentFit="contain"
         />
-        <Text className="absolute font-bold text-[27px] text-center bottom-50 left-50"
-          style={{ zIndex: 10 }}
-        >1,340 kcal</Text>
+
+        <Text className="absolute font-bold text-[32px] text-center bottom-50 left-50" style={{ zIndex: 10 }} >1,340 kcal</Text>
       </View>
+
       <PfcTabBar />
+
       <View className="w-full mt-auto py-6">
+
         <Link href="/pages/CreateMeal" asChild>
           <TouchableOpacity className='w-full items-center justify-center mt-4 py-3 bg-primary rounded-xl border border-[#960325]'>
             <View className="flex-row items-center">
@@ -76,7 +54,8 @@ const Home = () => {
             </View>
           </TouchableOpacity>
         </Link>
-        <Link href="/pages/PreferenceScreen" asChild>
+
+        {/* <Link href="/pages/PreferenceScreen" asChild>
           <TouchableOpacity className='w-full items-center justify-center mt-4 py-3 bg-primary rounded-xl border border-[#960325]'>
             <View className="flex-row items-center">
               <Text className="text-[18px] text-white font-semibold">
@@ -91,7 +70,8 @@ const Home = () => {
               />
             </View>
           </TouchableOpacity>
-        </Link>
+        </Link> */}
+
         <TouchableOpacity className="w-full flex-row items-center justify-center mt-4 py-3 bg-transparent rounded-xl border border-accent shadow-md">
           <Text className="text-[18px] text-arccent font-semibold">
             Search For the Meal

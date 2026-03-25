@@ -3,7 +3,7 @@ import { Dish } from "../models/dish.model.js";
 export async function createDish(req, res) {
     try {
 
-        const { name, grams, calories, protein, fat, carbs } = req.body;
+        const { name, grams, calories, protein, fat, carbs, notes } = req.body;
 
         if (
             name === undefined ||
@@ -25,6 +25,7 @@ export async function createDish(req, res) {
             protein,
             fat,
             carbs,
+            notes,
         });
 
         res.status(201).json(dish);

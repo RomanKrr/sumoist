@@ -21,17 +21,17 @@ const PreferenceScreen = () => {
             <View className="flex-1 mt-[25px]">
                 {step === 2 && (
                     <TouchableOpacity
-                        className="absolute top-4 left-5 bg-primary rounded-xl py-3 px-4 z-10"
+                        className="absolute top-0 left-5 z-10"
                         onPress={() => setStep(prev => Math.max(prev - 1, 1))}
                     >
-                        <Ionicons name="arrow-back" size={20} color="white" />
+                        <Ionicons name="arrow-back" size={35} color="gray" />
                     </TouchableOpacity>
                 )}
 
                 {step === 1 ? <GoalChoose /> : <GoalParameters />}
 
                 <TouchableOpacity
-                    className="absolute bottom-6 left-1 right-1 bg-primary rounded-xl py-4 px-6"
+                    className="absolute bottom-6 left-5 right-5 bg-primary rounded-xl py-4 px-6"
                     onPress={() => setStep(prev => Math.min(prev + 1, 2))}
                 >
                     <View className="flex-row justify-center items-center">
