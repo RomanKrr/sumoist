@@ -14,7 +14,6 @@ const CreateMeal = () => {
     const { mutate, isPending } = useCreateMeal()
 
     const handleSave = () => {
-        // 🔒 проста валідація
         if (!name || !grams || !calories || !protein || !fat || !carbs) {
             alert('Fill all fields!')
             return
@@ -33,7 +32,6 @@ const CreateMeal = () => {
                 onSuccess: () => {
                     alert('Meal created!')
 
-                    // очистка форми
                     setName('')
                     setGrams('')
                     setCalories('')

@@ -21,7 +21,8 @@ const settings = [
     },
 ]
 
-const SettingsMenu = () => {
+const SettingsMenu = ({ signOut }) => {
+    console.log(signOut)
     return (
         <View className="w-full mt-6">
             <View className="rounded-2xl overflow-hidden">
@@ -59,7 +60,7 @@ const SettingsMenu = () => {
             ))}
 
             <TouchableOpacity
-                onPress={() => console.log("Logout")}
+                onPress={signOut}
                 className="mt-6 flex-row items-center justify-center py-4 rounded-2xl border border-red-400 bg-red-50"
             >
                 <Ionicons name="log-out-outline" size={20} color="#b91c1c" />

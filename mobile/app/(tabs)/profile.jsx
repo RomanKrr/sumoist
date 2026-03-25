@@ -33,8 +33,12 @@ import { View, Text, Image, Settings, ScrollView } from "react-native";
 import GoalTab from "@/components/GoalTab.jsx";
 import RankProgress from "@/components/RankProgress.jsx";
 import SettingsMenu from "@/components/SettingsMenu.jsx";
+import { useAuth, useUser } from "@clerk/expo";
 
 const Profile = () => {
+  const { signOut } = useAuth();
+  const { user } = useUser();
+
   return (
     <ScrollView>
       <View className="flex-1 relative items-center pb-5">
@@ -59,11 +63,11 @@ const Profile = () => {
           </View>
 
           <Text className="text-center text-2xl font-bold mt-3">
-            John Doe
+            {user.fullName || "John Doe"}
           </Text>
 
           <Text className="text-center text-gray-500">
-            test@gmail.com
+            {user.email || "test@gmail.com"}
           </Text>
 
           <View className="mt-6">
@@ -76,7 +80,7 @@ const Profile = () => {
         <View className="w-full px-6 mt-4">
           <GoalTab />
           <RankProgress />
-          <SettingsMenu />
+          <SettingsMenu signOut={signOut} />
         </View>
       </View>
     </ScrollView>

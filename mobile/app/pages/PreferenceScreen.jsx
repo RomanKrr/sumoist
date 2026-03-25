@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, TouchableOpacity } from 'react-native'
+import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native'
 import React, { useState } from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import GoalParameters from '../../components/GoalParameters'
@@ -9,8 +9,16 @@ const PreferenceScreen = () => {
     const [step, setStep] = useState(1)
 
     return (
-        <SafeAreaView className="flex-1 bg-white">
-            <View className="flex-1">
+        <SafeAreaView className="flex-1">
+            <View className="w-full h-[260px] absolute top-0 left-0">
+                <Image
+                    source={require('../../assets/images/preferenceHeader.png')}
+                    style={{ width: '100%', height: '100%' }}
+                    resizeMode="cover"
+                />
+            </View>
+
+            <View className="flex-1 mt-[25px]">
                 {step === 2 && (
                     <TouchableOpacity
                         className="absolute top-4 left-5 bg-primary rounded-xl py-3 px-4 z-10"
@@ -23,10 +31,10 @@ const PreferenceScreen = () => {
                 {step === 1 ? <GoalChoose /> : <GoalParameters />}
 
                 <TouchableOpacity
-                    className="absolute bottom-6 right-5 bg-primary rounded-xl py-4 px-6"
+                    className="absolute bottom-6 left-1 right-1 bg-primary rounded-xl py-4 px-6"
                     onPress={() => setStep(prev => Math.min(prev + 1, 2))}
                 >
-                    <View className="flex-row items-center">
+                    <View className="flex-row justify-center items-center">
                         <Text className="text-white font-bold text-lg mr-2">
                             Next
                         </Text>
