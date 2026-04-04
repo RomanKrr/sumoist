@@ -38,6 +38,12 @@ const dishSchema = new mongoose.Schema(
       type: Number,
       required: true,
     },
+
+    notes: {
+      type: String,
+      trim: true,
+      default: "",
+    },
   },
   { timestamps: true }
 );

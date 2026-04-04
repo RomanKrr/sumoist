@@ -3,7 +3,7 @@ import { Dish } from "../models/dish.model.js";
 export async function createDish(req, res) {
     try {
 
-        const { name, grams, calories, protein, fat, carbs } = req.body;
+        const { name, grams, calories, protein, fat, carbs, notes } = req.body;
 
         if (
             name === undefined ||
@@ -17,6 +17,7 @@ export async function createDish(req, res) {
         }
 
         const dish = await Dish.create({
+            // userId: "000000000000000000000001",
             userId: req.user._id, //attached (add) user to the rew
             name,
             grams,
@@ -24,6 +25,7 @@ export async function createDish(req, res) {
             protein,
             fat,
             carbs,
+            notes,
         });
 
         res.status(201).json(dish);
@@ -36,7 +38,8 @@ export async function createDish(req, res) {
 
 export async function getAllDishes(req, res) {
     try {
-        const dishes = await Dish.find({ userId: req.user._id });
+        const dishes = await Dish.find();
+        // const dishes = await Dish.find({ userId: req.user._id });
         res.status(200).json(dishes);
     } catch (error) {
         console.error(error);
