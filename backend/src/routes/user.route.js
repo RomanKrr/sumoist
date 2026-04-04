@@ -4,8 +4,8 @@ import { protectRoute } from "../middleware/auth.middleware.js";
 
 const router = Router();
 
-router.post("/dishes",protectRoute, createDish); //запуск метода , через який ми зможемо створювати страви
-router.get("/dishes",protectRoute, getAllDishes);
-router.put("/dishes/:id", protectRoute, updateDish);
+router.post("/dishes", createDish); //запуск метода , через який ми зможемо створювати страви
+router.get("/dishes", getAllDishes);
+router.put("/dishes/:id", updateDish);
 
 export default router;
