@@ -17,8 +17,8 @@ export async function createDish(req, res) {
         }
 
         const dish = await Dish.create({
-            userId: "000000000000000000000001",
-            // userId: req.user._id, //attached (add) user to the rew
+            // userId: "000000000000000000000001",
+            userId: req.user._id, //attached (add) user to the rew
             name,
             grams,
             calories,
@@ -38,7 +38,8 @@ export async function createDish(req, res) {
 
 export async function getAllDishes(req, res) {
     try {
-        const dishes = await Dish.find({ userId: req.user._id });
+        const dishes = await Dish.find();
+        // const dishes = await Dish.find({ userId: req.user._id });
         res.status(200).json(dishes);
     } catch (error) {
         console.error(error);

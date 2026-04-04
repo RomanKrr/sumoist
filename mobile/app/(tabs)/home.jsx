@@ -55,7 +55,7 @@ const Home = () => {
           </TouchableOpacity>
         </Link>
 
-        {/* <Link href="/pages/PreferenceScreen" asChild>
+        <Link href="/pages/PreferenceScreen" asChild>
           <TouchableOpacity className='w-full items-center justify-center mt-4 py-3 bg-primary rounded-xl border border-[#960325]'>
             <View className="flex-row items-center">
               <Text className="text-[18px] text-white font-semibold">
@@ -70,7 +70,7 @@ const Home = () => {
               />
             </View>
           </TouchableOpacity>
-        </Link> */}
+        </Link>
 
         <TouchableOpacity className="w-full flex-row items-center justify-center mt-4 py-3 bg-transparent rounded-xl border border-accent shadow-md">
           <Text className="text-[18px] text-arccent font-semibold">

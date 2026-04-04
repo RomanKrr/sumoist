@@ -40,7 +40,7 @@ const Profile = () => {
   const { user } = useUser();
 
   console.log("User data:", user); 
-  console.log(signOut)
+  // console.log(signOut)
 
   return (
     <ScrollView>

@@ -2,6 +2,7 @@ import { View, Text, TextInput, ScrollView, TouchableOpacity } from 'react-nativ
 import React, { useState } from 'react'
 import Header from '@/components/Header'
 import useCreateMeal from '../../hooks/createMeal'
+import getAllMeals from '../../hooks/getAllMeals'
 
 const CreateMeal = () => {
     const [name, setName] = useState('')
@@ -12,6 +13,9 @@ const CreateMeal = () => {
     const [carbs, setCarbs] = useState('')
     const [notes, setNotes] = useState('')
 
+    const { data: meals, isLoading, error, isError } = getAllMeals()
+    console.log(meals)
+    
     const { mutate, isPending } = useCreateMeal()
 
     const handleSave = () => {
@@ -136,6 +140,7 @@ const CreateMeal = () => {
                     </Text>
                 </TouchableOpacity>
             </View>
+
         </ScrollView>
     )
 }
