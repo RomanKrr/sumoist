@@ -4,6 +4,10 @@ import { protectRoute } from "../middleware/auth.middleware.js";
 
 const router = Router();
 
+router.get("/test", (req, res) => {
+  res.json({ message: "USER ROUTE WORKS" });
+});
+
 router.post("/dishes", createDish); //запуск метода , через який ми зможемо створювати страви
 router.get("/dishes", getAllDishes);
 router.get("/dishes/by-date", getDishesByDate);

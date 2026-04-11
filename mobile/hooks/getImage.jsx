@@ -5,11 +5,10 @@ export const useAnalyzeImage = () => {
   const api = useApi();
 
   return useMutation({
-    mutationFn: async (imageUrl) => {
+    mutationFn: async ({ imageUrl }) => {
       const { data } = await api.post('/user/analyze', {
-        imageUrl,
+        imageUrl, // 👈 ФІКС
       });
-
       return data;
     },
   });

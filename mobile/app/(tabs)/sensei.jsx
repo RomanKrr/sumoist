@@ -10,16 +10,14 @@ import * as ImagePicker from 'expo-image-picker'
 import * as ImageManipulator from 'expo-image-manipulator';
 import { uploadToCloudinary } from '../../lib/uploadToCloudinary';
 
+
+
 const Sensei = () => {
   const { mutate, isPending } = useAnalyzeImage();
 
   const handleScan = async () => {
     const permission = await ImagePicker.requestCameraPermissionsAsync();
-
-    if (!permission.granted) {
-      alert("Camera permission required");
-      return;
-    }
+    if (!permission.granted) return;
 
     const result = await ImagePicker.launchCameraAsync({
       quality: 0.7,
@@ -29,26 +27,26 @@ const Sensei = () => {
 
     const imageUri = result.assets[0].uri;
 
-    try {
-      console.log("Uploading to Cloudinary...");
+    console.log("Uploading to Cloudinary...");
 
-      const imageUrl = await uploadToCloudinary(imageUri);
+    const imageUrl = await uploadToCloudinary(imageUri);
 
-      console.log("Cloudinary URL:", imageUrl);
+    console.log("Cloudinary URL:", imageUrl);
 
-      mutate(imageUrl, {
+    // 🔥 ВАЖЛИВО
+    mutate(
+      { imageUrl }, // 👈 ФІКС
+      {
         onSuccess: (data) => {
           console.log("AI RESULT:", data);
         },
         onError: (err) => {
-          console.log("ERROR:", err);
+          console.log("ERROR:", err?.response?.data || err.message);
         },
-      });
-
-    } catch (error) {
-      console.log("UPLOAD ERROR:", error);
-    }
+      }
+    );
   };
+
 
   return (
     <SafeScreen>
