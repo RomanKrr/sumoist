@@ -7,10 +7,10 @@ export const uploadToCloudinary = async (imageUri) => {
     name: "photo.jpg",
   });
 
-  data.append("upload_preset", "sensei_upload"); // 👈 заміни
+  data.append("upload_preset", "sensei_upload"); // 👈 перевір назву
 
   const res = await fetch(
-    "https://api.cloudinary.com/v1_1/YOUR_CLOUD_NAME/image/upload",
+    "https://api.cloudinary.com/v1_1/dsl4dbb9b/image/upload",
     {
       method: "POST",
       body: data,
@@ -19,9 +19,7 @@ export const uploadToCloudinary = async (imageUri) => {
 
   const json = await res.json();
 
-  if (!json.secure_url) {
-    throw new Error("Cloudinary upload failed");
-  }
+  console.log("🔥 CLOUDINARY FULL RESPONSE:", json); // 👈 ДОДАЙ ЦЕ
 
   return json.secure_url;
 };
