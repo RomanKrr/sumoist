@@ -117,27 +117,28 @@ export async function deleteDish(req, res) {
 }
 
 export const analyzeImageController = async (req, res) => {
-  try {
-    const { imageUrl } = req.body;
-
-    if (!imageUrl) {
-      return res.status(400).json({ message: "No image URL provided" });
-    }
-
-    const result = await analyzeFoodImage(imageUrl);
-
-    let parsed;
-
+    console.log("🔥 ANALYZE CONTROLLER HIT");
     try {
-      parsed = JSON.parse(result);
-    } catch {
-      parsed = result;
+        const { imageUrl } = req.body;
+
+        if (!imageUrl) {
+            return res.status(400).json({ message: "No image URL provided" });
+        }
+
+        const result = await analyzeFoodImage(imageUrl);
+
+        let parsed;
+
+        try {
+            parsed = JSON.parse(result);
+        } catch {
+            parsed = result;
+        }
+
+        res.json(parsed);
+
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({ message: "Error analyzing image" });
     }
-
-    res.json(parsed);
-
-  } catch (error) {
-    console.log(error);
-    res.status(500).json({ message: "Error analyzing image" });
-  }
 };

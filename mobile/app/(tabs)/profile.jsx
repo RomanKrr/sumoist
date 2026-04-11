@@ -39,7 +39,7 @@ const Profile = () => {
   const { signOut } = useAuth();
   const { user } = useUser();
 
-  console.log("User data:", user); 
+  // console.log("User data:", user); 
   // console.log(signOut)
 
   return (
