@@ -45,51 +45,50 @@
 
 // await main();
 
-import {
-  GoogleGenAI,
-  createUserContent,
-} from "@google/genai";
+import { GoogleGenAI } from "@google/genai";
 import dotenv from "dotenv";
 
 dotenv.config();
 
 const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY,
+    apiKey: process.env.GEMINI_API_KEY,
 });
 
-export const analyzeFoodImage = async (base64Image) => {
-  try {
-    const response = await ai.models.generateContent({
-      model: "gemini-3-flash-preview",
-      contents: [
-        createUserContent([
-          `Analyze the uploaded food image and return a JSON object with the following fields:
-- name
-- weight_grams
-- calories
-- protein
-- fat
-- carbs
+export const analyzeFoodImage = async (imageUrl) => {
+    try {
+        const response = await ai.models.generateContent({
+            model: "gemini-3-flash-preview",
+            contents: [
+                {
+                    role: "user",
+                    parts: [
+                        {
+                            fileData: {
+                                fileUri: imageUrl,
+                                mimeType: "image/jpeg",
+                            },
+                        },
+                        {
+                            text: `
+Return ONLY JSON:
+{
+  name,
+  weight_grams,
+  calories,
+  protein,
+  fat,
+  carbs
+}
+              `,
+                        },
+                    ],
+                },
+            ],
+        });
 
-Return ONLY valid JSON.`,
-
-          {
-            inlineData: {
-              mimeType: "image/jpeg",
-              data: base64Image,
-            },
-          },
-        ]),
-      ],
-      config: {
-        systemInstruction:
-          "Return ONLY valid JSON with keys: name, weight_grams, calories, protein, fat, carbs.",
-      },
-    });
-
-    return response.text;
-  } catch (error) {
-    console.log("Gemini error:", error);
-    throw error;
-  }
+        return response.text;
+    } catch (error) {
+        console.log("Gemini error:", error);
+        throw error;
+    }
 };

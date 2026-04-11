@@ -8,6 +8,7 @@ import Ionicons from '@expo/vector-icons/build/Ionicons'
 import { useAnalyzeImage } from '../../hooks/getImage'
 import * as ImagePicker from 'expo-image-picker'
 import * as ImageManipulator from 'expo-image-manipulator';
+import { uploadToCloudinary } from '../../lib/uploadToCloudinary';
 
 const Sensei = () => {
   const { mutate, isPending } = useAnalyzeImage();
@@ -21,36 +22,34 @@ const Sensei = () => {
     }
 
     const result = await ImagePicker.launchCameraAsync({
-      quality: 1, // не важливо тепер
-      base64: false, // ❗️ВАЖЛИВО: вимикаємо
+      quality: 0.7,
     });
 
     if (result.canceled) return;
 
-    // 🔥 СТИСНЕННЯ
-    const compressed = await ImageManipulator.manipulateAsync(
-      result.assets[0].uri,
-      [{ resize: { width: 500 } }], // 🔥 зменшуємо розмір
-      {
-        compress: 0.4, // 🔥 сильне стиснення
-        format: ImageManipulator.SaveFormat.JPEG,
-        base64: true,
-      }
-    );
+    const imageUri = result.assets[0].uri;
 
-    const base64Image = `data:image/jpeg;base64,${compressed.base64}`;
+    try {
+      console.log("Uploading to Cloudinary...");
 
-    console.log("SENDING IMAGE...");
+      const imageUrl = await uploadToCloudinary(imageUri);
 
-    mutate(base64Image, {
-      onSuccess: (data) => {
-        console.log("AI RESULT:", data);
-      },
-      onError: (err) => {
-        console.log("ERROR:", err);
-      },
-    });
+      console.log("Cloudinary URL:", imageUrl);
+
+      mutate(imageUrl, {
+        onSuccess: (data) => {
+          console.log("AI RESULT:", data);
+        },
+        onError: (err) => {
+          console.log("ERROR:", err);
+        },
+      });
+
+    } catch (error) {
+      console.log("UPLOAD ERROR:", error);
+    }
   };
+
   return (
     <SafeScreen>
       <View className='flex-1 items-center justify-start px-4 relative'>

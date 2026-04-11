@@ -118,26 +118,20 @@ export async function deleteDish(req, res) {
 
 export const analyzeImageController = async (req, res) => {
   try {
-    let { image } = req.body;
+    const { imageUrl } = req.body;
 
-    if (!image) {
-      return res.status(400).json({ message: "No image provided" });
+    if (!imageUrl) {
+      return res.status(400).json({ message: "No image URL provided" });
     }
 
-    // 🔥 якщо прийшло data:image/jpeg;base64,...
-    if (image.includes(",")) {
-      image = image.split(",")[1];
-    }
+    const result = await analyzeFoodImage(imageUrl);
 
-    const result = await analyzeFoodImage(image);
-
-    // 👉 Gemini повертає текст → пробуємо парсити
     let parsed;
 
     try {
       parsed = JSON.parse(result);
     } catch {
-      parsed = result; // якщо щось пішло не так
+      parsed = result;
     }
 
     res.json(parsed);
