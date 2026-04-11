@@ -1,18 +1,20 @@
-import { useApi } from "@/lib/api";
-import { useQuery } from "@tanstack/react-query";
+// import { useApi } from "@/lib/api";
+// import { useQuery } from "@tanstack/react-query";
 
-const getAllMeals = () => {
-  const api = useApi();
+// const getAllMeals = () => {
+//   const api = useApi();
 
-  const result = useQuery({
-    queryKey: ["products"],
-    queryFn: async () => {
-      const { data } = await api.get("/user/dishes");
-      return data;
-    },
-  });
+//   const result = useQuery({
+//     queryKey: ["products"],
+//     queryFn: async () => {
+//       const { data } = await api.get("/user/dishes");
+//       return data;
+//     },
+//     refetchOnMount: true,
+//     refetchOnWindowFocus: false,
+//   });
 
-  return result;
-};
+//   return result;
+// };
 
-export default getAllMeals;
+// export default getAllMeals;

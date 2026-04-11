@@ -17,10 +17,10 @@ const PfcTabBar = () => {
   return (
     <Link href="/pages/todayMeals" asChild>
       <TouchableOpacity activeOpacity={0.8}>
-        <View className="w-full flex-row h-[90px] bg-transparent p-4 rounded-2xl border border-gray-400">
+        <View className="w-full flex-row h-[90px] bg-white/50  p-4 rounded-2xl border border-gray-400" >
 
           <View className="flex-1 h-full items-center justify-center gap-3">
-            <Text className="text-[18px] font-medium text-start w-full">
+            <Text className="text-[18px] font-interMedium text-start w-full">
               Protein {protein}g
             </Text>
 
@@ -35,7 +35,7 @@ const PfcTabBar = () => {
           <View className="w-[1px] h-full bg-gray-300 mx-2" />
 
           <View className="flex-1 h-full items-center justify-center gap-3">
-            <Text className="text-[18px] font-medium text-start w-full">
+            <Text className="text-[18px] font-interMedium text-start w-full">
               Fats {fats}g
             </Text>
 
@@ -50,7 +50,7 @@ const PfcTabBar = () => {
           <View className="w-[1px] h-full bg-gray-300 mx-2" />
 
           <View className="flex-1 h-full items-center justify-center gap-3">
-            <Text className="text-[18px] font-medium text-start w-full">
+            <Text className="text-[18px] font-interMedium text-start w-full">
               Carbs {carbs}g
             </Text>
 

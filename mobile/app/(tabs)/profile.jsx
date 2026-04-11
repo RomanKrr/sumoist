@@ -70,7 +70,7 @@ const Profile = () => {
           </Text>
 
           <Text className="text-center text-gray-500">
-            {user.emailAddress || "test@gmail.com"}
+            {user.emailAddresses[0]?.emailAddress || "test@gmail.com"}
           </Text>
 
           <View className="mt-6">

@@ -1,14 +1,18 @@
 import { useApi } from '@/lib/api';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient  } from '@tanstack/react-query';
 
 const useCreateMeal = () => {
     const api = useApi();
-
+    const queryClient = useQueryClient();
+    
     return useMutation({
         mutationFn: async (mealData) => {
             const { data } = await api.post('/user/dishes', mealData);
             return data;
         },
+        onSuccess: () => {
+            queryClient.invalidateQueries(['meals']); 
+        }
     });
 };
 

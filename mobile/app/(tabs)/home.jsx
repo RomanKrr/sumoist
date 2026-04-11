@@ -13,7 +13,7 @@ const Home = () => {
       <View className="flex-row items-center justify-center w-full">
         <View className="w-[60px] h-[1px] bg-gray-300" />
 
-        <Text className="mx-3 text-[25px] font-medium">
+        <Text className="mx-3 text-[25px] font-interMedium">
           Discipline - 1
         </Text>
 
@@ -31,7 +31,7 @@ const Home = () => {
           contentFit="contain"
         />
 
-        <Text className="absolute font-bold text-[32px] text-center bottom-50 left-50" style={{ zIndex: 10 }} >1,340 kcal</Text>
+        <Text className="absolute font-interBold text-[32px] text-center bottom-50 left-50" style={{ zIndex: 10 }} >1,340 kcal</Text>
       </View>
 
       <PfcTabBar />
@@ -55,7 +55,7 @@ const Home = () => {
           </TouchableOpacity>
         </Link>
 
-        <Link href="/pages/PreferenceScreen" asChild>
+        {/* <Link href="/pages/PreferenceScreen" asChild>
           <TouchableOpacity className='w-full items-center justify-center mt-4 py-3 bg-primary rounded-xl border border-[#960325]'>
             <View className="flex-row items-center">
               <Text className="text-[18px] text-white font-semibold">
@@ -70,7 +70,7 @@ const Home = () => {
               />
             </View>
           </TouchableOpacity>
-        </Link>
+        </Link> */}
 
         <TouchableOpacity className="w-full flex-row items-center justify-center mt-4 py-3 bg-transparent rounded-xl border border-accent shadow-md">
           <Text className="text-[18px] text-arccent font-semibold">
