@@ -138,7 +138,7 @@ export const analyzeImageController = async (req, res) => {
         res.json(parsed);
 
     } catch (error) {
-        console.log("🔥 GEMINI ERROR FULL:", error);
+        console.log("🔥 GEMINI ERROR FULLll :", error);
         res.status(500).json({
             message: "Error analyzing image",
             error: error.message,
