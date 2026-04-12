@@ -1,5 +1,6 @@
 import { Dish } from "../models/dish.model.js";
 import { analyzeFoodImage } from "../config/geminiApi.js";
+import { User } from "../models/user.model.js";
 
 export async function createDish(req, res) {
     try {
@@ -143,4 +144,36 @@ export const analyzeImageController = async (req, res) => {
             error: error.message,
         });
     }
+};
+
+export const updateUserProfile = async (req, res) => {
+  try {
+    const {
+      clerkId,
+      weight,
+      height,
+      dateOfBirth,
+      goal,
+      targetWeight,
+      activityLevel,
+    } = req.body;
+
+    const updatedUser = await User.findOneAndUpdate(
+      { clerkId },
+      {
+        weight,
+        height,
+        dateOfBirth,
+        goal,
+        targetWeight,
+        activityLevel,
+      },
+      { new: true }
+    );
+
+    return res.status(200).json(updatedUser);
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: "Failed to update user profile" });
+  }
 };

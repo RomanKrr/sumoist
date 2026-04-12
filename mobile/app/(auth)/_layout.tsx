@@ -11,8 +11,8 @@ export default function AuthRoutesLayout() {
   }
 
   if (isSignedIn) {
-    return <Redirect href={"/(tabs)/home"} />
-    // return <Redirect href={"/pages/PreferenceScreen"} />
+    // return <Redirect href={"/(tabs)/home"} />
+    return <Redirect href={"/pages/PreferenceScreen"} />
   }
 
   return <Stack screenOptions={{headerShown: false}} />
