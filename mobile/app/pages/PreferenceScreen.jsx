@@ -7,6 +7,7 @@ import Ionicons from '@expo/vector-icons/Ionicons'
 import BasicInfoScreen from '../../components/BasicInfoScreen'
 import { useAuth } from '@clerk/expo'
 import useUpdateUserProfile from '../../hooks/useUpdateUserProfile'
+import { useRouter } from 'expo-router'
 
 const PreferenceScreen = () => {
     const [step, setStep] = useState(1)
@@ -19,6 +20,8 @@ const PreferenceScreen = () => {
     const [targetWeight, setTargetWeight] = useState(70)
     const [speed, setSpeed] = useState(null)
 
+
+    const router = useRouter()
     const { userId } = useAuth()
     const { mutate: updateProfile } = useUpdateUserProfile()
 
@@ -36,7 +39,7 @@ const PreferenceScreen = () => {
         updateProfile(userData, {
             onSuccess: () => {
                 console.log("PROFILE UPDATED")
-                // TODO: redirect to home
+                router.replace('/(tabs)/home')
             },
         })
     }
