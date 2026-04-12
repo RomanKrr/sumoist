@@ -1,31 +1,29 @@
 import express from "express";
 import { User } from "../models/user.model.js";
-import { connectDB } from "../config/db.js";
 
 const router = express.Router();
 
 router.post("/", async (req, res) => {
   try {
-    await connectDB();
+    console.log("🔥 WEBHOOK HIT");
 
-    const event = req.body;
+    const data = req.body?.data;
 
-    // Clerk event structure
-    const data = event.data;
+    console.log("DATA:", data);
 
-    const newUser = await User.create({
-      clerkId: data.id,
-      email: data.email_addresses?.[0]?.email_address,
-      name: `${data.first_name || ""} ${data.last_name || ""}`.trim() || "User",
-      imageUrl: data.image_url,
+    const user = await User.create({
+      clerkId: data?.id || "no-id",
+      email: data?.email_addresses?.[0]?.email_address || "no-email",
+      name: `${data?.first_name || ""} ${data?.last_name || ""}`.trim() || "User",
+      imageUrl: data?.image_url || ""
     });
 
-    console.log("USER CREATED IN MONGO:", newUser);
+    console.log("✅ SAVED USER:", user);
 
     res.status(200).json({ ok: true });
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: err.message });
+    console.log("❌ ERROR:", err);
+    res.status(200).json({ ok: true });
   }
 });
 
