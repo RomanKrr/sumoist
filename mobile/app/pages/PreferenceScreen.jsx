@@ -14,13 +14,13 @@ const PreferenceScreen = () => {
     const [weight, setWeight] = useState(70)
     const [height, setHeight] = useState(170)
     const [date, setDate] = useState(new Date())
+
     const [goal, setGoal] = useState(null)
     const [targetWeight, setTargetWeight] = useState(70)
     const [speed, setSpeed] = useState(null)
 
-
-    const { userId } = useAuth();
-    const { mutate: updateProfile } = useUpdateUserProfile();
+    const { userId } = useAuth()
+    const { mutate: updateProfile } = useUpdateUserProfile()
 
     const handleSubmit = () => {
         const userData = {
@@ -31,18 +31,19 @@ const PreferenceScreen = () => {
             goal,
             targetWeight,
             activityLevel: speed,
-        };
+        }
 
         updateProfile(userData, {
             onSuccess: () => {
-                console.log("PROFILE UPDATED");
-                // тут потім редірект в home
+                console.log("PROFILE UPDATED")
+                // TODO: redirect to home
             },
-        });
-    };
+        })
+    }
 
     return (
         <SafeAreaView className="flex-1">
+
             <View className="w-full h-[260px] absolute top-0 left-0">
                 <Image
                     source={require('../../assets/images/preferenceHeader.png')}
@@ -52,6 +53,7 @@ const PreferenceScreen = () => {
             </View>
 
             <View className="flex-1 mt-[25px]">
+
                 {step > 1 && (
                     <TouchableOpacity
                         className="absolute top-0 left-5 z-10"
@@ -73,7 +75,10 @@ const PreferenceScreen = () => {
                 )}
 
                 {step === 2 && (
-                    <GoalChoose goal={goal} setGoal={setGoal} />
+                    <GoalChoose
+                        goal={goal}
+                        setGoal={setGoal}
+                    />
                 )}
 
                 {step === 3 && (
@@ -85,14 +90,14 @@ const PreferenceScreen = () => {
                     />
                 )}
 
-
+                {/* DOTS + BUTTON */}
                 <View className="absolute bottom-0 left-0 right-0 items-center justify-center gap-4">
+
                     <View className="flex-row justify-center mb-4 mt-2">
                         {[1, 2, 3].map(i => (
                             <View
                                 key={i}
-                                className={`w-3 h-3 rounded-full mx-1 ${step === i ? 'bg-primary' : 'bg-gray-300'
-                                    }`}
+                                className={`w-3 h-3 rounded-full mx-1 ${step === i ? 'bg-primary' : 'bg-gray-300'}`}
                             />
                         ))}
                     </View>
@@ -101,11 +106,12 @@ const PreferenceScreen = () => {
                         className="w-[95%] bg-primary rounded-xl py-4 px-6"
                         onPress={() => {
                             if (step < 3) {
-                                setStep(prev => prev + 1);
+                                setStep(prev => prev + 1)
                             } else {
-                                handleSubmit();
+                                handleSubmit()
                             }
-                        }}                    >
+                        }}
+                    >
                         <View className="flex-row justify-center items-center">
                             <Text className="text-white font-bold text-lg mr-2">
                                 Next
@@ -113,6 +119,7 @@ const PreferenceScreen = () => {
                             <Ionicons name="arrow-forward" size={20} color="white" />
                         </View>
                     </TouchableOpacity>
+
                 </View>
 
             </View>
@@ -121,5 +128,3 @@ const PreferenceScreen = () => {
 }
 
 export default PreferenceScreen
-
-const styles = StyleSheet.create({})
