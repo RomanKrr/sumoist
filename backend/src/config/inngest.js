@@ -1,37 +1,42 @@
-import { Inngest } from "inngest";
-import { connectDB } from "./db.js";
-import { User } from "../models/user.model.js";
+// import { Inngest } from "inngest";
+// import { connectDB } from "./db.js";
+// import { User } from "../models/user.model.js";
 
-export const inngest = new Inngest({ id: "sumoist" })
+// export const inngest = new Inngest({ id: "sumoist" })
 
-const syncUser = inngest.createFunction(
-    { id: "sync-user" },
-    { event: "clerk/user.created" },
-    async ({ event }) => {
-        await connectDB();
-        const { id, email_addresses, first_name, last_name, image_url } = event.data;
+// const syncUser = inngest.createFunction(
+//   { id: "sync-user" },
+//   { event: "clerk/user.created" },
+//   async ({ event }) => {
+//     try {
+//       console.log("EVENT:", event.data);
 
-        const newUser = {
-            clerkId: id,
-            email: email_addresses[0].email_address,
-            name: `${first_name || ""} ${last_name || ""}` || "User",
-            imageUrl: image_url,
-        };
-        console.log("Creating user:", newUser);
-        await User.create(newUser);
-    }
-);
+//       await connectDB();
+//       console.log("DB connected");
 
-const deleteUserFromDB = inngest.createFunction(
-    { id: "delete-user" },
-    { event: "clerk/user.deleted" },
+//       const user = await User.create({
+//         clerkId: event.data.id,
+//         email: event.data.email_addresses?.[0]?.email_address,
+//         name: "TEST USER",
+//       });
 
-    async ({ event }) => {
-        await connectDB();
+//       console.log("USER CREATED:", user);
+//     } catch (err) {
+//       console.error("ERROR:", err);
+//     }
+//   }
+// );
 
-        const { id } = event.data;
-        await User.deleteOne({ clerkId: id })
-    }
-)
+// const deleteUserFromDB = inngest.createFunction(
+//     { id: "delete-user" },
+//     { event: "clerk/user.deleted" },
 
-export const functions = [syncUser, deleteUserFromDB];
+//     async ({ event }) => {
+//         await connectDB();
+
+//         const { id } = event.data;
+//         await User.deleteOne({ clerkId: id })
+//     }
+// )
+
+// export const functions = [syncUser, deleteUserFromDB];

@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
-import useDeleteMeal from '../../hooks/DeleteMeal'
+import useDeleteMeal from '../hooks/deleteMeal'
+import Alert from 'react-native/Libraries/Alert/Alert';
 
 const MealCard = ({ meal }) => {
     const deleteMeal = useDeleteMeal();
