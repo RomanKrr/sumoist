@@ -29,7 +29,7 @@ const TabsLayout = () => {
                 fontSize: 12,
                 fontWeight: "600",
             },
-            sceneStyle: { backgroundColor: "transparent" }, 
+            sceneStyle: { backgroundColor: "transparent" },
         }}>
             <Tabs.Screen
                 name='home'
@@ -39,16 +39,17 @@ const TabsLayout = () => {
                 }}
             />
             <Tabs.Screen
-                name='league'
+                name='notes'
                 options={{
-                    title: "League",
-                    tabBarIcon: ({ color, size }) => <Ionicons name="home" size={size} />,
+                    title: "Notes",
+                    tabBarIcon: ({ color, size }) => <Ionicons name="book" size={size} />,
                 }}
             />
             <Tabs.Screen
                 name='sensei'
                 options={{
                     title: "Sensei",
+                    headerShown: false,
                     tabBarIcon: ({ color, size }) => <Ionicons name="camera" size={size} />,
                 }}
             />

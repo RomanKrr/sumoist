@@ -44,6 +44,10 @@ const dishSchema = new mongoose.Schema(
       trim: true,
       default: "",
     },
+    createdAt: {
+      type: Date,
+      default: Date.now,
+    }
   },
   { timestamps: true }
 );

@@ -1,4 +1,5 @@
 import { Dish } from "../models/dish.model.js";
+import { analyzeFoodImage } from "../config/geminiApi.js";
 
 export async function createDish(req, res) {
     try {
@@ -70,3 +71,74 @@ export async function updateDish(req, res) {
         res.status(500).json({ message: "Failed to update dishes" })
     }
 }
+
+export async function getDishesByDate(req, res) {
+    try {
+        const { date } = req.query;
+
+        if (!date) {
+            return res.status(400).json({ message: "Date is required" });
+        }
+
+        const start = new Date(date);
+        const end = new Date(date);
+        end.setHours(23, 59, 59, 999);
+
+        const dishes = await Dish.find({
+            userId: "000000000000000000000001", // або req.user._id
+            createdAt: {
+                $gte: start,
+                $lte: end,
+            },
+        });
+
+        res.status(200).json(dishes);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: "Failed to fetch dishes by date" });
+    }
+}
+
+export async function deleteDish(req, res) {
+    try {
+        const { id } = req.params;
+
+        const dish = await Dish.findById(id);
+        if (!dish) {
+            return res.status(404).json({ message: "Dish not found" });
+        }
+
+        await dish.remove();
+        res.status(200).json({ message: "Dish deleted successfully" });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: "Failed to delete dish" });
+    }
+}
+
+export const analyzeImageController = async (req, res) => {
+    console.log("🔥 ANALYZE CONTROLLER HIT");
+    try {
+        const { imageUrl } = req.body;
+
+        if (!imageUrl) {
+            return res.status(400).json({ message: "No image URL provided" });
+        }
+
+        const result = await analyzeFoodImage(imageUrl);
+
+        let parsed;
+
+        try {
+            parsed = JSON.parse(result);
+        } catch {
+            parsed = result;
+        }
+
+        res.json(parsed);
+
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({ message: "Error analyzing image" });
+    }
+};

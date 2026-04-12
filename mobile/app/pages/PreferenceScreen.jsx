@@ -31,7 +31,7 @@ const PreferenceScreen = () => {
                         className="absolute top-0 left-5 z-10"
                         onPress={() => setStep(prev => Math.max(prev - 1, 1))}
                     >
-                        <Ionicons name="arrow-back" size={35} color="gray" />
+                        <Ionicons name="arrow-back" size={35} color="black" />
                     </TouchableOpacity>
                 )}
 

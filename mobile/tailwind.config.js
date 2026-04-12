@@ -10,6 +10,12 @@ module.exports = {
         secondary: "#F5F4F0",
         accent: "#1A1A1A",
       },
+      fontFamily: {
+        interLight: ["Inter_300Light"],
+        inter: ["Inter_400Regular"],
+        interMedium: ["Inter_500Medium"],
+        interBold: ["Inter_600SemiBold"],
+      },
     },
   },
   plugins: [],

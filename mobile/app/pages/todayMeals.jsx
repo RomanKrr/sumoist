@@ -3,7 +3,10 @@ import React, { useState } from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import PfcTabBar from '@/components/PfcTabBar'
 import { Ionicons } from '@expo/vector-icons'
-import { Calendar } from 'react-native-calendars' 
+import { Calendar } from 'react-native-calendars'
+import getAllMeals from '../../hooks/getAllMeals'
+import { useApi } from "@/lib/api";
+import { useQuery } from "@tanstack/react-query";
 
 const todayMeals = () => {
   const [modalVisible, setModalVisible] = useState(false)
@@ -19,11 +22,22 @@ const todayMeals = () => {
     setModalVisible(false)
   }
 
+
+  const formattedDate = selectedDate.toISOString().split('T')[0];
+
+  const { data: meals, isLoading } = useQuery({
+    queryKey: ["meals", formattedDate],
+    queryFn: async () => {
+      const { data } = await api.get(`/user/dishes/by-date?date=${formattedDate}`);
+      console.log("API RESPONSE:", data); // 👈 дивишся в консолі
+      return data;
+    },
+  });
+
   return (
     <SafeAreaView className="flex-1">
       <View className="flex-1 px-4">
 
-        {/* ----------------- Дата та dropdown ----------------- */}
         <View className="flex-row items-center justify-between mt-4 mb-6">
           <Text className="text-[24px] font-bold">Today Meals</Text>
 
@@ -41,11 +55,27 @@ const todayMeals = () => {
         <View className="mt-6 flex-1">
           <Text className="text-[16px] text-gray-500 mb-2">Meals for {formatDate(selectedDate)}:</Text>
           <View className="flex-1 border border-gray-200 rounded-xl p-4 justify-center items-center">
-            <Text className="text-gray-400">No meals added yet</Text>
+            {/* <Text className="text-gray-400">No meals added yet</Text> */}
+
+            <View className="flex-1 border border-gray-200 rounded-xl p-4">
+  {isLoading ? (
+    <Text>Loading...</Text>
+  ) : meals?.length > 0 ? (
+    meals.map((meal) => (
+      <Text key={meal._id} className="mb-2">
+        {meal.name} - {meal.calories} kcal
+      </Text>
+    ))
+  ) : (
+    <View className="flex-1 justify-center items-center">
+      <Text className="text-gray-400">No meals added yet</Text>
+    </View>
+  )}
+</View>
+
           </View>
         </View>
 
-        {/* ----------------- Modal Calendar ----------------- */}
         <Modal
           visible={modalVisible}
           transparent
