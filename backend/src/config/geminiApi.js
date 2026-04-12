@@ -44,7 +44,6 @@
 // }
 
 // await main();
-
 import { GoogleGenAI } from "@google/genai";
 import dotenv from "dotenv";
 
@@ -55,36 +54,53 @@ const ai = new GoogleGenAI({
 });
 
 export const analyzeFoodImage = async (imageUrl) => {
-  try {
-    const response = await ai.models.generateContent({
-      model: "gemini-3-flash-preview",
-      contents: [
-        {
-          role: "user",
-          parts: [
-            {
-              text: `
-Analyze this food image: ${imageUrl}
+    try {
+        const response = await ai.models.generateContent({
+            model: "gemini-3-flash-preview",
+            contents: [
+                {
+                    role: "user",
+                    parts: [
+                        {
+                            fileData: {
+                                fileUri: imageUrl,
+                                mimeType: "image/jpeg",
+                            },
+                        },
+                        {
+                            text: `
+You are a food recognition AI.
 
-Return ONLY JSON:
+Analyze the image and return ONLY valid JSON:
+
 {
-  name,
-  weight_grams,
-  calories,
-  protein,
-  fat,
-  carbs
+  "name": string,
+  "weight_grams": number,
+  "calories": number,
+  "protein": number,
+  "fat": number,
+  "carbs": number
 }
-              `,
-            },
-          ],
-        },
-      ],
-    });
 
-    return response.text;
-  } catch (error) {
-    console.log("Gemini error:", error);
-    throw error;
-  }
+Rules:
+- Be accurate (do NOT guess random dishes)
+- If it's simple food (e.g. tomato, cucumber) — say it directly
+- No markdown
+- No explanation
+- Only JSON
+              `,
+                        },
+                    ],
+                },
+            ],
+            config: {
+                temperature: 0.2, // 🔥 менше фантазії
+            },
+        });
+
+        return response.text;
+    } catch (error) {
+        console.log("Gemini error:", error);
+        throw error;
+    }
 };
