@@ -3,12 +3,16 @@ import React, { useState } from 'react'
 import { Picker } from '@react-native-picker/picker'
 import DateTimePicker from '@react-native-community/datetimepicker'
 
-const BasicInfoScreen = () => {
-    const [weight, setWeight] = useState(70)
-    const [height, setHeight] = useState(170)
+const BasicInfoScreen = ({
+    weight,
+    setWeight,
+    height,
+    setHeight,
+    date,
+    setDate
+}) => {
 
-    const [date, setDate] = useState(new Date())
-    const [tempDate, setTempDate] = useState(new Date()) 
+    const [tempDate, setTempDate] = useState(new Date())
     const [showDate, setShowDate] = useState(false)
 
     const weightOptions = Array.from({ length: 111 }, (_, i) => 40 + i)
@@ -24,19 +28,16 @@ const BasicInfoScreen = () => {
 
             {/* WEIGHT + HEIGHT */}
             <View className="flex-row w-full mb-12">
+
+                {/* WEIGHT */}
                 <View className="flex-1 mr-2">
                     <Text className="text-lg font-semibold mb-2">Weight</Text>
-                    <View
-                        className="border border-gray-300 rounded-2xl"
-                        style={{
-                            shadowColor: "#000",
-                            shadowOffset: { width: 0, height: 6 },
-                            shadowOpacity: 0.8,
-                            shadowRadius: 8,
-                            elevation: 8,
-                        }}
-                    >
-                        <Picker selectedValue={weight} onValueChange={setWeight}>
+
+                    <View className="border border-gray-300 rounded-2xl">
+                        <Picker
+                            selectedValue={weight}
+                            onValueChange={setWeight}
+                        >
                             {weightOptions.map(w => (
                                 <Picker.Item key={w} label={`${w} kg`} value={w} />
                             ))}
@@ -44,25 +45,25 @@ const BasicInfoScreen = () => {
                     </View>
                 </View>
 
+                {/* HEIGHT */}
                 <View className="flex-1 ml-2">
                     <Text className="text-lg font-semibold mb-2">Height</Text>
-                    <View className="border border-gray-300 rounded-2xl"
-                        style={{
-                            shadowColor: "#000",
-                            shadowOffset: { width: 0, height: 6 },
-                            shadowOpacity: 0.8,
-                            shadowRadius: 8,
-                            elevation: 8,
-                        }}>
-                        <Picker selectedValue={height} onValueChange={setHeight}>
+
+                    <View className="border border-gray-300 rounded-2xl">
+                        <Picker
+                            selectedValue={height}
+                            onValueChange={setHeight}
+                        >
                             {heightOptions.map(h => (
                                 <Picker.Item key={h} label={`${h} cm`} value={h} />
                             ))}
                         </Picker>
                     </View>
                 </View>
+
             </View>
 
+            {/* DATE OF BIRTH */}
             <View className="mb-8">
                 <Text className="text-lg font-semibold mb-2">
                     Date of birth
@@ -74,13 +75,6 @@ const BasicInfoScreen = () => {
                         setTempDate(date)
                         setShowDate(true)
                     }}
-                    style={{
-                        shadowColor: "#000",
-                        shadowOffset: { width: 0, height: 6 },
-                        shadowOpacity: 0.8,
-                        shadowRadius: 7,
-                        elevation: 8,
-                    }}
                 >
                     <Text>{date.toDateString()}</Text>
                 </TouchableOpacity>
@@ -90,12 +84,9 @@ const BasicInfoScreen = () => {
             <Modal transparent animationType="fade" visible={showDate}>
                 <Pressable
                     className="flex-1 bg-black/40 justify-center items-center"
-                    onPress={() => setShowDate(false)} 
+                    onPress={() => setShowDate(false)}
                 >
-                    <Pressable
-                        className="bg-[#e0e0e0]  w-[90%] rounded-3xl p-5"
-                        onPress={() => { }} 
-                    >
+                    <Pressable className="bg-[#e0e0e0] w-[90%] rounded-3xl p-5">
 
                         <Text className="text-lg font-bold text-center mb-4">
                             Select your birth date
@@ -124,7 +115,7 @@ const BasicInfoScreen = () => {
                             <TouchableOpacity
                                 className="flex-1 ml-2 py-3 rounded-xl bg-primary"
                                 onPress={() => {
-                                    setDate(tempDate) 
+                                    setDate(tempDate)
                                     setShowDate(false)
                                 }}
                             >
