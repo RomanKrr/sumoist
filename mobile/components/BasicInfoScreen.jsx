@@ -21,15 +21,12 @@ const BasicInfoScreen = ({
     return (
         <View className="flex-1 px-6 justify-center">
 
-            {/* TITLE */}
             <Text className="text-3xl font-bold mb-10">
                 Tell us about yourself
             </Text>
 
-            {/* WEIGHT + HEIGHT */}
             <View className="flex-row w-full mb-12">
 
-                {/* WEIGHT */}
                 <View className="flex-1 mr-2">
                     <Text className="text-lg font-semibold mb-2">Weight</Text>
 
