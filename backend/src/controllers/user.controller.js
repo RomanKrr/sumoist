@@ -101,20 +101,20 @@ export async function getDishesByDate(req, res) {
 }
 
 export async function deleteDish(req, res) {
-  try {
-    const { id } = req.params;
+    try {
+        const { id } = req.params;
 
-    const deleted = await Dish.findByIdAndDelete(id);
+        const deleted = await Dish.findByIdAndDelete(id);
 
-    if (!deleted) {
-      return res.status(404).json({ message: "Dish not found" });
+        if (!deleted) {
+            return res.status(404).json({ message: "Dish not found" });
+        }
+
+        res.status(200).json({ message: "Dish deleted successfully" });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: "Failed to delete dish" });
     }
-
-    res.status(200).json({ message: "Dish deleted successfully" });
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ message: "Failed to delete dish" });
-  }
 }
 
 export const analyzeImageController = async (req, res) => {
@@ -147,33 +147,58 @@ export const analyzeImageController = async (req, res) => {
 };
 
 export const updateUserProfile = async (req, res) => {
-  try {
-    const {
-      clerkId,
-      weight,
-      height,
-      dateOfBirth,
-      goal,
-      targetWeight,
-      activityLevel,
-    } = req.body;
+    try {
+        const {
+            clerkId,
+            weight,
+            height,
+            dateOfBirth,
+            goal,
+            targetWeight,
+            activityLevel,
+        } = req.body;
 
-    const updatedUser = await User.findOneAndUpdate(
-      { clerkId },
-      {
-        weight,
-        height,
-        dateOfBirth,
-        goal,
-        targetWeight,
-        activityLevel,
-      },
-      { new: true }
-    );
+        const updatedUser = await User.findOneAndUpdate(
+            { clerkId },
+            {
+                weight,
+                height,
+                dateOfBirth,
+                goal,
+                targetWeight,
+                activityLevel,
+            },
+            { new: true }
+        );
 
-    return res.status(200).json(updatedUser);
-  } catch (error) {
-    console.error(error);
-    return res.status(500).json({ message: "Failed to update user profile" });
-  }
+        return res.status(200).json(updatedUser);
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({ message: "Failed to update user profile" });
+    }
+};
+
+export const getCurrentUser = async (req, res) => {
+    try {
+        const { clerkId } = req.params;
+
+        const user = await User.findOne({ clerkId });
+
+        if (!user) {
+            return res.status(200).json({
+                exists: false,
+                user: null
+            });
+        }
+
+        return res.status(200).json({
+            exists: true,
+            user
+        });
+
+    } catch (err) {
+        return res.status(500).json({
+            error: err.message
+        });
+    }
 };
