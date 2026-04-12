@@ -8,12 +8,11 @@ router.get("/test", (req, res) => {
   res.json({ message: "USER ROUTE WORKS" });
 });
 
-// router.post("/dishes", createDish); 
-router.post("/dishes", analyzeImageController); 
+router.post("/dishes", createDish); 
 router.get("/dishes", getAllDishes);
 router.get("/dishes/by-date", getDishesByDate);
 router.put("/dishes/:id", updateDish);
-// router.post("/analyze", analyzeImageController);
+router.post("/analyze", analyzeImageController);
 
 
 export default router;
