@@ -55,21 +55,17 @@ const ai = new GoogleGenAI({
 });
 
 export const analyzeFoodImage = async (imageUrl) => {
-    try {
-        const response = await ai.models.generateContent({
-            model: "gemini-3-flash-preview",
-            contents: [
-                {
-                    role: "user",
-                    parts: [
-                        {
-                            fileData: {
-                                fileUri: imageUrl,
-                                mimeType: "image/jpeg",
-                            },
-                        },
-                        {
-                            text: `
+  try {
+    const response = await ai.models.generateContent({
+      model: "gemini-3-flash-preview",
+      contents: [
+        {
+          role: "user",
+          parts: [
+            {
+              text: `
+Analyze this food image: ${imageUrl}
+
 Return ONLY JSON:
 {
   name,
@@ -80,15 +76,15 @@ Return ONLY JSON:
   carbs
 }
               `,
-                        },
-                    ],
-                },
-            ],
-        });
+            },
+          ],
+        },
+      ],
+    });
 
-        return response.text;
-    } catch (error) {
-        console.log("Gemini error:", error);
-        throw error;
-    }
+    return response.text;
+  } catch (error) {
+    console.log("Gemini error:", error);
+    throw error;
+  }
 };
