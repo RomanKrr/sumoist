@@ -3,7 +3,7 @@ import React from 'react'
 import SafeScreen from '@/components/SafeScreen'
 import Header from '@/components/Header'
 import Ionicons from '@expo/vector-icons/build/Ionicons'
-
+import { useState } from 'react'
 
 import { useAnalyzeImage } from '../../hooks/getImage'
 import * as ImagePicker from 'expo-image-picker'
@@ -14,6 +14,9 @@ import { uploadToCloudinary } from '../../lib/uploadToCloudinary';
 
 const Sensei = () => {
   const { mutate, isPending } = useAnalyzeImage();
+
+  const [image, setImage] = useState(null);
+  const [meal, setMeal] = useState(null);
 
   const handleScan = async () => {
     const permission = await ImagePicker.requestCameraPermissionsAsync();
@@ -27,18 +30,30 @@ const Sensei = () => {
 
     const imageUri = result.assets[0].uri;
 
-    console.log("Uploading to Cloudinary...");
+    setImage(imageUri);
 
-    const imageUrl = await uploadToCloudinary(imageUri);
+    const compressed = await ImageManipulator.manipulateAsync(
+      imageUri,
+      [{ resize: { width: 600 } }],
+      {
+        compress: 0.5,
+        format: ImageManipulator.SaveFormat.JPEG,
+      }
+    );
 
-    console.log("Cloudinary URL:", imageUrl);
+    console.log("Compressed URI:", compressed.uri);
 
-    // 🔥 ВАЖЛИВО
+    const imageUrl = await uploadToCloudinary(compressed.uri);
+
+    // const imageUrl = await uploadToCloudinary(imageUri);
+
     mutate(
-      { imageUrl }, // 👈 ФІКС
+      { imageUrl },
       {
         onSuccess: (data) => {
           console.log("AI RESULT:", data);
+
+          setMeal(data);
         },
         onError: (err) => {
           console.log("ERROR:", err?.response?.data || err.message);
@@ -63,21 +78,51 @@ const Sensei = () => {
         <View className="flex-row items-center justify-center w-full">
           <View className="w-[60px] h-[1px] bg-gray-300" />
 
-          <Text className="text-center mx-3 text-[20px] italic">
-            Focus on your food{"\n"} not the result
+          <Text className="text-center mt-2 text-[18px] italic">
+            {meal ? "Meal was recognized 🍱" : "Focus on your food\nnot the result"}
           </Text>
+
 
           <View className="w-[60px] h-[1px] bg-gray-300" />
         </View>
 
         <Image
-          source={require("../../assets/images/foodScanner.png")}
-          style={{ width: '100%', height: 350 }}
-          contentFit="contain" />
+          source={
+            image
+              ? { uri: image } 
+              : require("../../assets/images/foodScanner.png")
+          }
+          style={{ width: '100%', height: 300, marginTop: 20 }}
+          resizeMode="contain"
+        />
 
         <Text className="text-center text-[16px] mt-4 px-2 font-interBold">
           Take a picture of your meal and let Sensei AI analyze it for you.
         </Text>
+
+        {meal && (
+          <View className="mt-4 items-center">
+            <Text className="text-[20px] font-bold">
+              {meal.name}
+            </Text>
+
+            <Text className="text-[16px] mt-1">
+              🔥 Calories: {meal.calories}
+            </Text>
+
+            <Text className="text-[16px]">
+              🥩 Protein: {meal.protein}g
+            </Text>
+
+            <Text className="text-[16px]">
+              🥑 Fat: {meal.fat}g
+            </Text>
+
+            <Text className="text-[16px]">
+              🍞 Carbs: {meal.carbs}g
+            </Text>
+          </View>
+        )}
 
         <TouchableOpacity
           onPress={handleScan}

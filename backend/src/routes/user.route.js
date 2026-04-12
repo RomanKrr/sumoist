@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { createDish, getAllDishes, getDishesByDate, updateDish, analyzeImageController } from "../controllers/user.controller.js";
+import { createDish, getAllDishes, getDishesByDate, updateDish, analyzeImageController, deleteDish } from "../controllers/user.controller.js";
 import { protectRoute } from "../middleware/auth.middleware.js";
 
 const router = Router();
@@ -12,6 +12,8 @@ router.post("/dishes", createDish);
 router.get("/dishes", getAllDishes);
 router.get("/dishes/by-date", getDishesByDate);
 router.put("/dishes/:id", updateDish);
+router.delete("/dishes/:id", deleteDish);
+
 router.post("/analyze", analyzeImageController);
 
 

@@ -1,7 +1,9 @@
 import { StyleSheet, Text, View } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
+import useDeleteMeal from '../../hooks/DeleteMeal'
 
 const MealCard = ({ meal }) => {
+    const deleteMeal = useDeleteMeal();
 
     return (
         <View style={{
@@ -17,8 +19,17 @@ const MealCard = ({ meal }) => {
                     <Text className='font-interMedium text-gray-700'>{meal.grams}g | {meal.calories} cal</Text>
                 </View>
                 <View className='flex-row gap-2'>
-                    <Ionicons name="pencil" size={24} color="gray"/>
-                    <Ionicons name="trash" size={24} color="red"/>
+                    <Ionicons name="pencil" size={24} color="gray" />
+                    <Ionicons name="trash" size={24} color="red" onPress={() => {
+                        Alert.alert(
+                            "Delete meal",
+                            "Are you sure?",
+                            [
+                                { text: "Cancel" },
+                                { text: "Delete", onPress: () => deleteMeal.mutate(meal) }
+                            ]
+                        );
+                    }} />
                 </View>
             </View>
         </View>

@@ -94,7 +94,7 @@ Rules:
                 },
             ],
             config: {
-                temperature: 0.2, // 🔥 менше фантазії
+                temperature: 0.2, 
             },
         });
 

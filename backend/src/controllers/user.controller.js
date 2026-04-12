@@ -100,24 +100,23 @@ export async function getDishesByDate(req, res) {
 }
 
 export async function deleteDish(req, res) {
-    try {
-        const { id } = req.params;
+  try {
+    const { id } = req.params;
 
-        const dish = await Dish.findById(id);
-        if (!dish) {
-            return res.status(404).json({ message: "Dish not found" });
-        }
+    const deleted = await Dish.findByIdAndDelete(id);
 
-        await dish.remove();
-        res.status(200).json({ message: "Dish deleted successfully" });
-    } catch (error) {
-        console.error(error);
-        res.status(500).json({ message: "Failed to delete dish" });
+    if (!deleted) {
+      return res.status(404).json({ message: "Dish not found" });
     }
+
+    res.status(200).json({ message: "Dish deleted successfully" });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Failed to delete dish" });
+  }
 }
 
 export const analyzeImageController = async (req, res) => {
-    console.log("🔥 ANALYZE CONTROLLER HIT");
     try {
         const { imageUrl } = req.body;
 

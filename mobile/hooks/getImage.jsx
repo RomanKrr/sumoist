@@ -7,7 +7,7 @@ export const useAnalyzeImage = () => {
   return useMutation({
     mutationFn: async ({ imageUrl }) => {
       const { data } = await api.post("/user/analyze", {
-        imageUrl, // 👈 ФІКС
+        imageUrl, 
       });
       return data;
     },
