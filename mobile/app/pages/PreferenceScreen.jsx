@@ -5,6 +5,8 @@ import GoalParameters from '../../components/GoalParameters'
 import GoalChoose from '../../components/GoalChoose'
 import Ionicons from '@expo/vector-icons/Ionicons'
 import BasicInfoScreen from '../../components/BasicInfoScreen'
+import { useAuth } from '@clerk/expo'
+import useUpdateUserProfile from '../../hooks/useUpdateUserProfile'
 
 const PreferenceScreen = () => {
     const [step, setStep] = useState(1)
@@ -15,6 +17,30 @@ const PreferenceScreen = () => {
     const [goal, setGoal] = useState(null)
     const [targetWeight, setTargetWeight] = useState(70)
     const [speed, setSpeed] = useState(null)
+
+
+    const { userId } = useAuth();
+    const { mutate: updateProfile } = useUpdateUserProfile();
+
+    const handleSubmit = () => {
+        const userData = {
+            clerkId: userId,
+            weight,
+            height,
+            dateOfBirth: date,
+            goal,
+            targetWeight,
+            activityLevel: speed,
+        };
+
+        updateProfile(userData, {
+            onSuccess: () => {
+                console.log("PROFILE UPDATED");
+                // тут потім редірект в home
+            },
+        });
+    };
+
     return (
         <SafeAreaView className="flex-1">
             <View className="w-full h-[260px] absolute top-0 left-0">
@@ -73,8 +99,13 @@ const PreferenceScreen = () => {
 
                     <TouchableOpacity
                         className="w-[95%] bg-primary rounded-xl py-4 px-6"
-                        onPress={() => setStep(prev => Math.min(prev + 1, 3))}
-                    >
+                        onPress={() => {
+                            if (step < 3) {
+                                setStep(prev => prev + 1);
+                            } else {
+                                handleSubmit();
+                            }
+                        }}                    >
                         <View className="flex-row justify-center items-center">
                             <Text className="text-white font-bold text-lg mr-2">
                                 Next
